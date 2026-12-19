@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNDO EM PALAVRAS</title>
+
+<style>
+:root {
+  --preto:#111;
+  --cinza:#666;
+  --borda:#ddd;
+  --fundo:#f5f5f2;
+  --destaque:#b18a45;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:white;
+  color:var(--preto);
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+header {
+  border-bottom:1px solid var(--borda);
+  padding:24px 5%;
+  text-align:center;
+}
+
+.marca {
+  font-family:Georgia,serif;
+  font-size:clamp(30px,6vw,48px);
+  font-weight:bold;
+  letter-spacing:-2px;
+}
+
+.subtitulo {
+  color:var(--cinza);
+  font-size:12px;
+  letter-spacing:3px;
+  margin-top:8px;
+}
+
+nav {
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  padding:17px 10px;
+  border-bottom:2px solid #111;
+}
+
+nav button {
+  background:none;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+nav button:hover { color:var(--destaque); }
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:30px 20px;
+}
+
+h1,h2,h3 { font-family:Georgia,serif; }
+
+.chamada {
+  border-bottom:1px solid var(--borda);
+  padding-bottom:25px;
+  margin-bottom:30px;
+}
+
+.chamada small {
+  color:var(--destaque);
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.chamada h1 {
+  font-size:clamp(30px,5vw,48px);
+  margin:15px 0;
+}
+
+.chamada p {
+  color:var(--cinza);
+  font-size:17px;
+  line-height:1.6;
+  max-width:750px;
+}
+
+.grade {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.materia {
+  border-bottom:1px solid var(--borda);
+  padding-bottom:22px;
+  cursor:pointer;
+}
+
+.materia img {
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  background:#eee;
+}
+
+.categoria {
+  color:#9b7638;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:2px;
+  margin-top:15px;
+  display:block;
+}
+
+.materia h2 {
+  font-size:24px;
+  line-height:1.2;
+  margin:10px 0;
+}
+
+.materia p {
+  color:var(--cinza);
+  line-height:1.5;
+}
+
+button.acao {
+  background:#111;
+  color:white;
+  border:0;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button.acao:hover { background:#444; }
+
+button.secundario {
+  background:#eee;
+  color:#111;
+}
+
+footer {
+  margin-top:60px;
+  padding:30px 15px;
+  text-align:center;
+  background:#111;
+  color:white;
+}
+
+.admin-link {
+  display:inline-block;
+  margin-top:18px;
+  color:#ccc;
+  font-size:12px;
+  text-decoration:underline;
+  cursor:pointer;
+  background:none;
+  border:0;
+}
+
+.escondido { display:none !important; }
+
+#login, #painel, #leitura {
+  max-width:900px;
+  margin:30px auto;
+  padding:25px 20px;
+}
+
+.caixa {
+  border:1px solid var(--borda);
+  padding:22px;
+  margin-bottom:20px;
+  background:white;
+}
+
+input, textarea, select {
+  display:block;
+  width:100%;
+  padding:13px;
+  margin:9px 0 17px;
+  border:1px solid #ccc;
+  border-radius:3px;
+  font:inherit;
+}
+
+textarea {
+  min-height:220px;
+  resize:vertical;
+  line-height:1.6;
+}
+
+label {
+  font-weight:bold;
+  font-size:13px;
+}
+
+.linha {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:15px 0;
+}
+
+.item-admin {
+  border:1px solid var(--borda);
+  padding:15px;
+  margin:12px 0;
+}
+
+.item-admin h3 { margin:5px 0 12px; }
+
+.estado {
+  font-size:12px;
+  color:#777;
+  margin-bottom:10px;
+}
+
+#textoMateria {
+  line-height:1.8;
+  white-space:pre-wrap;
+  font-size:17px;
+}
+
+#textoMateria img {
+  max-width:100%;
+}
+
+.mensagem {
+  padding:12px;
+  background:#f1f1ed;
+  margin:12px 0;
+  font-size:14px;
+}
+
+@media(max-width:600px) {
+  nav { gap:16px; }
+  nav button { font-size:11px; }
+  main { padding:22px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="marca">MUNDO EM PALAVRAS</div>
+  <div class="subtitulo">INFORMAÇÃO • CONHECIMENTO • IDEIAS</div>
+</header>
+
+<nav id="menu">
+  <button onclick="filtrar('TODOS')">INÍCIO</button>
+  <button onclick="filtrar('AGRO')">AGRO</button>
+  <button onclick="filtrar('REDAÇÃO')">REDAÇÃO</button>
+  <button onclick="filtrar('LISTAS')">LISTAS</button>
+  <button onclick="filtrar('MONEY')">MONEY</button>
+</nav>
+
+<main id="portal">
+  <section class="chamada">
+    <small>JORNALISMO E CONHECIMENTO</small>
+    <h1>Ideias, informação e conhecimento para compreender o mundo.</h1>
+    <p>
+      Um espaço dedicado à informação, à escrita, à análise
+      e aos assuntos que ajudam a compreender a sociedade.
+    </p>
+  </section>
+
+  <div id="statusPublico" class="mensagem">
+    Carregando publicações...
+  </div>
+
+  <section id="listaMaterias" class="grade"></section>
+</main>
+
+<section id="leitura" class="escondido">
+  <button class="acao secundario" onclick="voltarPortal()">← VOLTAR</button>
+  <span id="leituraCategoria" class="categoria"></span>
+  <h1 id="leituraTitulo"></h1>
+  <p id="leituraResumo"></p>
+  <img id="leituraImagem" class="escondido"
+       style="width:100%;max-height:450px;object-fit:cover">
+  <div id="textoMateria"></div>
+</section>
+
+<section id="login" class="escondido">
+  <div class="caixa">
+    <h1>ACESSO ADMINISTRATIVO</h1>
+    <p>Entre com sua conta autorizada para administrar o portal.</p>
+
+    <form id="formLogin">
+      <label>E-mail</label>
+      <input type="email" id="email" required
+             placeholder="Seu e-mail">
+
+      <label>Senha</label>
+      <input type="password" id="senha" required
+             placeholder="Sua senha">
+
+      <button class="acao" type="submit">ENTRAR</button>
+    </form>
+
+    <div id="mensagemLogin" class="mensagem escondido"></div>
+
+    <button class="acao secundario" onclick="voltarPortal()">
+      VOLTAR AO SITE
+    </button>
+  </div>
+</section>
+
+<section id="painel" class="escondido">
+  <div class="caixa">
+    <h1>PAINEL ADMINISTRATIVO</h1>
+    <p>Gerencie os conteúdos do MUNDO EM PALAVRAS.</p>
+    <div class="linha">
+      <button class="acao" onclick="novoConteudo()">+ NOVA MATÉRIA</button>
+      <button class="acao secundario" onclick="sair()">SAIR</button>
+    </div>
+    <div id="mensagemPainel" class="mensagem escondido"></div>
+  </div>
+
+  <div id="editor" class="caixa escondido">
+    <h2 id="tituloEditor">NOVA MATÉRIA</h2>
+
+    <label>Título</label>
+    <input id="campoTitulo" placeholder="Título da matéria">
+
+    <label>Categoria</label>
+    <select id="campoCategoria">
+      <option value="AGRO">AGRO</option>
+      <option value="REDAÇÃO">REDAÇÃO</option>
+      <option value="LISTAS">LISTAS</option>
+      <option value="MONEY">MONEY</option>
+    </select>
+
+    <label>Resumo</label>
+    <textarea id="campoResumo" style="min-height:90px"
+      placeholder="Breve apresentação da matéria"></textarea>
+
+    <label>Endereço da imagem (opcional)</label>
+    <input id="campoImagem" type="url"
+      placeholder="https://...">
+
+    <label>Conteúdo da matéria</label>
+    <textarea id="campoConteudo"
+      placeholder="Escreva o conteúdo completo da matéria..."></textarea>
+
+    <div class="linha">
+      <button class="acao" onclick="salvarRascunho()">
+        SALVAR RASCUNHO
+      </button>
+      <button class="acao" onclick="publicar()">
+        PUBLICAR
+      </button>
+      <button class="acao secundario" onclick="cancelarEdicao()">
+        CANCELAR
+      </button>
+    </div>
+  </div>
+
+  <div class="caixa">
+    <h2>GERENCIAR CONTEÚDOS</h2>
+    <p>Rascunhos e matérias publicadas.</p>
+    <div id="listaAdmin">Carregando conteúdos...</div>
+  </div>
+</section>
+
+<footer>
+  <strong>MUNDO EM PALAVRAS</strong>
+  <p>Informação, conhecimento e ideias.</p>
+  <button class="admin-link" onclick="abrirLogin()">
+    ACESSO ADMINISTRATIVO
+  </button>
+</footer>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  getDoc,
+  doc,
+  updateDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* CONFIGURAÇÃO FIREBASE */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAhE9oHrvTtgwiqbyCb5PPB44Rdz1XAoHM",
+  authDomain: "davi-walker.firebaseapp.com",
+  projectId: "davi-walker",
+  storageBucket: "davi-walker.firebasestorage.app",
+  messagingSenderId: "482744151842",
+  appId: "1:482744151842:web:12ccd94560f428e4887f7b",
+  measurementId: "G-JJ7QLS7ND3"
+};
+
+const ADMIN_UID = "fsFHBd8U3bRCNBzUl4uw4LAXN1j2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let usuario = null;
+let idAtual = null;
+let documentosAdmin = [];
+let categoriaAtual = "TODOS";
+
+/* NAVEGAÇÃO */
+
+function mostrar(id) {
+  ["portal","login","painel","leitura"].forEach(nome => {
+    document.getElementById(nome).classList.add("escondido");
+  });
+  document.getElementById(id).classList.remove("escondido");
+  document.getElementById("menu").classList.toggle("escondido",id !== "portal");
+}
+
+window.abrirLogin = () => {
+  mostrar("login");
+};
+
+window.voltarPortal = () => {
+  mostrar("portal");
+  carregarPublicacoes();
+};
+
+window.filtrar = (categoria) => {
+  categoriaAtual = categoria;
+  carregarPublicacoes();
+};
+
+function aviso(elemento,texto) {
+  elemento.textContent = texto;
+  elemento.classList.remove("escondido");
+}
+
+/* LOGIN */
+
+document.getElementById("formLogin").addEventListener("submit",async e => {
+  e.preventDefault();
+
+  const mensagem = document.getElementById("mensagemLogin");
+  aviso(mensagem,"Verificando acesso...");
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      document.getElementById("email").value.trim(),
+      document.getElementById("senha").value
+    );
+  } catch (erro) {
+    aviso(mensagem,"Não foi possível entrar. Confira e-mail e senha.");
+  }
+});
+
+onAuthStateChanged(auth,async user => {
+  usuario = user;
+
+  if (user && user.uid === ADMIN_UID) {
+    mostrar("painel");
+    await carregarAdmin();
+  } else if (user) {
+    await signOut(auth);
+    mostrar("login");
+    aviso(
+      document.getElementById("mensagemLogin"),
+      "Esta conta não tem autorização administrativa."
+    );
+  }
+});
+
+window.sair = async () => {
+  await signOut(auth);
+  usuario = null;
+  mostrar("portal");
+  carregarPublicacoes();
+};
+
+/* PUBLICAÇÕES DO PORTAL */
+
+async function carregarPublicacoes() {
+  const lista = document.getElementById("listaMaterias");
+  const status = document.getElementById("statusPublico");
+
+  lista.innerHTML = "";
+  status.textContent = "Carregando publicações...";
+
+  try {
+    const q = query(
+      collection(db,"publicacoes"),
+      where("status","==","publicado"),
+      orderBy("publishedAt","desc")
+    );
+
+    const resultado = await getDocs(q);
+
+    let quantidade = 0;
+
+    resultado.forEach(d => {
+      const materia = d.data();
+
+      if (
+        categoriaAtual !== "TODOS" &&
+        materia.category !== categoriaAtual
+      ) return;
+
+      quantidade++;
+
+      const artigo = document.createElement("article");
+      artigo.className = "materia";
+
+      if (materia.imageUrl) {
+        const imagem = document.createElement("img");
+        imagem.src = materia.imageUrl;
+        imagem.alt = materia.title || "Imagem da matéria";
+        artigo.appendChild(imagem);
+      }
+
+      const categoria = document.createElement("span");
+      categoria.className = "categoria";
+      categoria.textContent = materia.category || "";
+
+      const titulo = document.createElement("h2");
+      titulo.textContent = materia.title || "Sem título";
+
+      const resumo = document.createElement("p");
+      resumo.textContent = materia.summary || "";
+
+      artigo.append(categoria,titulo,resumo);
+      artigo.addEventListener("click",() => abrirMateria(materia));
+
+      lista.appendChild(artigo);
+    });
+
+    status.textContent = quantidade
+      ? quantidade + " publicação(ões) encontrada(s)."
+      : "Ainda não há matérias publicadas nesta seção.";
+
+  } catch (erro) {
+    console.error(erro);
+    status.textContent =
+      "Não foi possível carregar as matérias. Verifique as regras do Firestore e o índice solicitado.";
+  }
+}
+
+function abrirMateria(materia) {
+  document.getElementById("leituraCategoria").textContent =
+    materia.category || "";
+
+  document.getElementById("leituraTitulo").textContent =
+    materia.title || "";
+
+  document.getElementById("leituraResumo").textContent =
+    materia.summary || "";
+
+  document.getElementById("textoMateria").textContent =
+    materia.content || "";
+
+  const imagem = document.getElementById("leituraImagem");
+
+  if (materia.imageUrl) {
+    imagem.src = materia.imageUrl;
+    imagem.classList.remove("escondido");
+  } else {
+    imagem.classList.add("escondido");
+  }
+
+  mostrar("leitura");
+}
+
+/* PAINEL ADMINISTRATIVO */
+
+function verificarAdmin() {
+  if (!usuario || usuario.uid !== ADMIN_UID) {
+    throw new Error("Acesso administrativo não autorizado.");
+  }
+}
+
+window.novoConteudo = () => {
+  idAtual = null;
+  limparEditor();
+  document.getElementById("tituloEditor").textContent = "NOVA MATÉRIA";
+  document.getElementById("editor").classList.remove("escondido");
+};
+
+function limparEditor() {
+  document.getElementById("campoTitulo").value = "";
+  document.getElementById("campoCategoria").value = "AGRO";
+  document.getElementById("campoResumo").value = "";
+  document.getElementById("campoImagem").value = "";
+  document.getElementById("campoConteudo").value = "";
+}
+
+window.cancelarEdicao = () => {
+  document.getElementById("editor").classList.add("escondido");
+  idAtual = null;
+};
+
+function dadosEditor() {
+  return {
+    title: document.getElementById("campoTitulo").value.trim(),
+    category: document.getElementById("campoCategoria").value,
+    summary: document.getElementById("campoResumo").value.trim(),
+    imageUrl: document.getElementById("campoImagem").value.trim(),
+    content: document.getElementById("campoConteudo").value.trim()
+  };
+}
+
+async function gravar(status) {
+  verificarAdmin();
+
+  const dados = dadosEditor();
+
+  if (!dados.title || !dados.content) {
+    alert("Preencha pelo menos o título e o conteúdo.");
+    return;
+  }
+
+  const mensagem = document.getElementById("mensagemPainel");
+  aviso(mensagem,"Salvando...");
+
+  try {
+    const referencia = collection(db,"publicacoes");
+
+    if (idAtual) {
+      const atual = documentosAdmin.find(d => d.id === idAtual);
+
+      const atualizacao = {
+        ...dados,
+        status,
+        updatedAt: serverTimestamp()
+      };
+
+      if (status === "publicado" && atual?.status !== "publicado") {
+        atualizacao.publishedAt = serverTimestamp();
+      }
+
+      await updateDoc(doc(db,"publicacoes",idAtual),atualizacao);
+
+    } else {
+      await addDoc(referencia,{
+        ...dados,
+        status,
+        ownerUid: usuario.uid,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+        ...(status === "publicado"
+          ? {publishedAt:serverTimestamp()}
+          : {})
+      });
+    }
+
+    aviso(mensagem,
+      status === "publicado"
+        ? "Matéria publicada com sucesso."
+        : "Rascunho salvo com sucesso."
+    );
+
+    cancelarEdicao();
+    await carregarAdmin();
+    await carregarPublicacoes();
+
+  } catch (erro) {
+    console.error(erro);
+    aviso(mensagem,
+      "Erro ao salvar. Confira as regras do Firestore."
+    );
+  }
+}
+
+window.salvarRascunho = () => gravar("rascunho");
+window.publicar = () => gravar("publicado");
+
+window.editarMateria = async id => {
+  verificarAdmin();
+
+  const materia = documentosAdmin.find(d => d.id === id);
+  if (!materia) return;
+
+  idAtual = id;
+
+  document.getElementById("campoTitulo").value = materia.title || "";
+  document.getElementById("campoCategoria").value = materia.category || "AGRO";
+  document.getElementById("campoResumo").value = materia.summary || "";
+  document.getElementById("campoImagem").value = materia.imageUrl || "";
+  document.getElementById("campoConteudo").value = materia.content || "";
+
+  document.getElementById("tituloEditor").textContent = "ALTERAR MATÉRIA";
+  document.getElementById("editor").classList.remove("escondido");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+window.retirarMateria = async id => {
+  verificarAdmin();
+
+  if (!confirm("Retirar esta matéria do portal público? O conteúdo será preservado.")) return;
+
+  try {
+    await updateDoc(doc(db,"publicacoes",id),{
+      status:"retirado",
+      updatedAt:serverTimestamp()
+    });
+
+    await carregarAdmin();
+    await carregarPublicacoes();
+
+    aviso(document.getElementById("mensagemPainel"),
+      "Matéria retirada do portal. O conteúdo foi preservado.");
+
+  } catch (erro) {
+    console.error(erro);
+    alert("Não foi possível retirar a matéria. Verifique as regras.");
+  }
+};
+
+window.excluirNaoPublicar = async id => {
+  alert("A exclusão definitiva não está habilitada. Use RETIRAR para preservar o conteúdo.");
+};
+
+async function carregarAdmin() {
+  verificarAdmin();
+
+  const lista = document.getElementById("listaAdmin");
+  lista.textContent = "Carregando...";
+
+  try {
+    const resultado = await getDocs(
+      collection(db,"publicacoes")
+    );
+
+    documentosAdmin = resultado.docs.map(d => ({
+      id:d.id,
+      ...d.data()
+    }));
+
+    documentosAdmin.sort((a,b) => {
+      const dataA = a.updatedAt?.seconds || 0;
+      const dataB = b.updatedAt?.seconds || 0;
+      return dataB - dataA;
+    });
+
+    lista.innerHTML = "";
+
+    if (!documentosAdmin.length) {
+      lista.textContent = "Nenhum conteúdo cadastrado.";
+      return;
+    }
+
+    documentosAdmin.forEach(materia => {
+      const item = document.createElement("div");
+      item.className = "item-admin";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = materia.title || "Sem título";
+
+      const estado = document.createElement("div");
+      estado.className = "estado";
+      estado.textContent =
+        (materia.category || "") + " • " +
+        (materia.status || "sem status");
+
+      const editar = document.createElement("button");
+      editar.className = "acao";
+      editar.textContent = "ALTERAR";
+      editar.onclick = () => editarMateria(materia.id);
+
+      const publicarBotao = document.createElement("button");
+      publicarBotao.className = "acao";
+      publicarBotao.textContent =
+        materia.status === "publicado" ? "PUBLICADO" : "ENVIAR / PUBLICAR";
+      publicarBotao.disabled = materia.status === "publicado";
+      publicarBotao.onclick = async () => {
+        idAtual = materia.id;
+        await editarMateria(materia.id);
+        await publicar();
+      };
+
+      const retirar = document.createElement("button");
+      retirar.className = "acao secundario";
+      retirar.textContent = "RETIRAR";
+      retirar.disabled = materia.status !== "publicado";
+      retirar.onclick = () => retirarMateria(materia.id);
+
+      const botoes = document.createElement("div");
+      botoes.className = "linha";
+      botoes.append(editar,publicarBotao,retirar);
+
+      item.append(titulo,estado,botoes);
+      lista.appendChild(item);
+    });
+
+  } catch (erro) {
+    console.error(erro);
+    lista.textContent =
+      "Não foi possível carregar os conteúdos. Verifique as regras do Firestore.";
+  }
+}
+
+/* INÍCIO */
+
+carregarPublicacoes();
+</script>
+
+</body>
+</html>
