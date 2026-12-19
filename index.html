@@ -8,408 +8,222 @@
 
 <style>
 :root {
-  --preto:#111;
-  --cinza:#666;
-  --borda:#ddd;
-  --fundo:#f5f5f2;
-  --destaque:#b18a45;
+  --dark:#101820;
+  --gold:#b99552;
+  --paper:#f5f4f0;
+  --line:#dedbd3;
+  --muted:#777;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:white;
-  color:var(--preto);
-  font-family:Arial,Helvetica,sans-serif;
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topline{height:5px;background:var(--gold)}
+header{border-bottom:1px solid var(--line);padding:24px 5%;background:white}
+.brand{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);font-weight:bold;letter-spacing:-2px}
+.tagline{font-size:11px;letter-spacing:3px;color:#777;margin-top:5px}
+.header-row{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.admin-link{border:1px solid #222;background:white;padding:10px 16px;font-size:11px;letter-spacing:1px}
+nav{display:flex;gap:30px;padding:16px 5%;border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{border:0;background:none;font-weight:bold;letter-spacing:1px;font-size:13px;white-space:nowrap}
+nav button:hover,nav button.active{color:#a47c35}
+main{max-width:1250px;margin:auto;padding:28px 5%}
+.kicker{font-size:11px;color:#98743b;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif}
+.lead-grid{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-bottom:38px}
+.lead-main,.side-story,.story{cursor:pointer}
+.lead-main h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:12px 0}
+.lead-main p,.side-story p,.story p{color:#666;line-height:1.55}
+.side-story{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}
+.side-story h2{font-size:23px;line-height:1.2;margin:8px 0}
+.section-heading{display:flex;justify-content:space-between;align-items:center;border-top:3px solid #171717;padding-top:12px;margin:35px 0 20px}
+.section-heading h2{font-size:23px;margin:0}
+.story-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.story{border-top:1px solid var(--line);padding-top:12px}
+.story h3{font-size:19px;line-height:1.2;margin:8px 0}
+.story p{font-size:13px}
+.story-meta{font-size:10px;color:#98743b;font-weight:bold;letter-spacing:1px}
+.empty{padding:35px 15px;background:var(--paper);color:#666;text-align:center}
+footer{margin-top:50px;padding:28px 5%;background:var(--dark);color:white;text-align:center;font-size:12px;letter-spacing:1px}
+.hidden{display:none!important}
+#articleView{max-width:850px;margin:auto}
+#articleView h1{font-size:clamp(32px,5vw,52px);line-height:1.1}
+.article-content{font-family:Georgia,serif;font-size:19px;line-height:1.8;white-space:pre-wrap}
+.back-button{border:0;background:none;color:#98743b;padding:15px 0;font-weight:bold}
+#adminView{background:var(--paper);min-height:100vh;padding:25px 4%}
+.admin-wrap{max-width:1100px;margin:auto}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.admin-head h1{font-size:27px}
+.panel{background:white;border:1px solid var(--line);padding:22px;margin:20px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font-size:12px;font-weight:bold;color:#555}
+.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid #ccc;background:white}
+.field textarea{min-height:220px;resize:vertical}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;padding:12px 17px;font-size:12px;font-weight:bold;letter-spacing:.5px}
+.primary{background:var(--dark);color:white}
+.gold{background:var(--gold);color:white}
+.light{background:#eee;color:#222}
+.danger{background:#8e3434;color:white}
+.doc-row{border-top:1px solid var(--line);padding:15px 0;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.doc-row strong{display:block;margin-bottom:5px}
+.doc-row small{color:#777}
+.doc-actions{display:flex;gap:6px;flex-wrap:wrap}
+.doc-actions button{padding:8px 10px;font-size:11px;border:0;background:#eee}
+#message{padding:10px 0;font-size:13px;color:#8a672d}
+.login-box{max-width:420px;margin:65px auto;background:white;padding:28px;border:1px solid var(--line)}
+.login-box h2{font-family:Georgia,serif}
+@media(max-width:750px){
+ .lead-grid{grid-template-columns:1fr}
+ .story-grid{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ .doc-row{align-items:flex-start;flex-direction:column}
+ nav{gap:20px}
 }
-
-header {
-  border-bottom:1px solid var(--borda);
-  padding:24px 5%;
-  text-align:center;
-}
-
-.marca {
-  font-family:Georgia,serif;
-  font-size:clamp(30px,6vw,48px);
-  font-weight:bold;
-  letter-spacing:-2px;
-}
-
-.subtitulo {
-  color:var(--cinza);
-  font-size:12px;
-  letter-spacing:3px;
-  margin-top:8px;
-}
-
-nav {
-  display:flex;
-  justify-content:center;
-  gap:30px;
-  flex-wrap:wrap;
-  padding:17px 10px;
-  border-bottom:2px solid #111;
-}
-
-nav button {
-  background:none;
-  border:0;
-  font-weight:bold;
-  cursor:pointer;
-  font-size:13px;
-  letter-spacing:1px;
-}
-
-nav button:hover { color:var(--destaque); }
-
-main {
-  max-width:1150px;
-  margin:auto;
-  padding:30px 20px;
-}
-
-h1,h2,h3 { font-family:Georgia,serif; }
-
-.chamada {
-  border-bottom:1px solid var(--borda);
-  padding-bottom:25px;
-  margin-bottom:30px;
-}
-
-.chamada small {
-  color:var(--destaque);
-  font-weight:bold;
-  letter-spacing:2px;
-}
-
-.chamada h1 {
-  font-size:clamp(30px,5vw,48px);
-  margin:15px 0;
-}
-
-.chamada p {
-  color:var(--cinza);
-  font-size:17px;
-  line-height:1.6;
-  max-width:750px;
-}
-
-.grade {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:25px;
-}
-
-.materia {
-  border-bottom:1px solid var(--borda);
-  padding-bottom:22px;
-  cursor:pointer;
-}
-
-.materia img {
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  background:#eee;
-}
-
-.categoria {
-  color:#9b7638;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:2px;
-  margin-top:15px;
-  display:block;
-}
-
-.materia h2 {
-  font-size:24px;
-  line-height:1.2;
-  margin:10px 0;
-}
-
-.materia p {
-  color:var(--cinza);
-  line-height:1.5;
-}
-
-button.acao {
-  background:#111;
-  color:white;
-  border:0;
-  padding:12px 18px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-button.acao:hover { background:#444; }
-
-button.secundario {
-  background:#eee;
-  color:#111;
-}
-
-footer {
-  margin-top:60px;
-  padding:30px 15px;
-  text-align:center;
-  background:#111;
-  color:white;
-}
-
-.admin-link {
-  display:inline-block;
-  margin-top:18px;
-  color:#ccc;
-  font-size:12px;
-  text-decoration:underline;
-  cursor:pointer;
-  background:none;
-  border:0;
-}
-
-.escondido { display:none !important; }
-
-#login, #painel, #leitura {
-  max-width:900px;
-  margin:30px auto;
-  padding:25px 20px;
-}
-
-.caixa {
-  border:1px solid var(--borda);
-  padding:22px;
-  margin-bottom:20px;
-  background:white;
-}
-
-input, textarea, select {
-  display:block;
-  width:100%;
-  padding:13px;
-  margin:9px 0 17px;
-  border:1px solid #ccc;
-  border-radius:3px;
-  font:inherit;
-}
-
-textarea {
-  min-height:220px;
-  resize:vertical;
-  line-height:1.6;
-}
-
-label {
-  font-weight:bold;
-  font-size:13px;
-}
-
-.linha {
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:15px 0;
-}
-
-.item-admin {
-  border:1px solid var(--borda);
-  padding:15px;
-  margin:12px 0;
-}
-
-.item-admin h3 { margin:5px 0 12px; }
-
-.estado {
-  font-size:12px;
-  color:#777;
-  margin-bottom:10px;
-}
-
-#textoMateria {
-  line-height:1.8;
-  white-space:pre-wrap;
-  font-size:17px;
-}
-
-#textoMateria img {
-  max-width:100%;
-}
-
-.mensagem {
-  padding:12px;
-  background:#f1f1ed;
-  margin:12px 0;
-  font-size:14px;
-}
-
-@media(max-width:600px) {
-  nav { gap:16px; }
-  nav button { font-size:11px; }
-  main { padding:22px 15px; }
-}
+@media(max-width:430px){.story-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
+<div class="topline"></div>
 
+<!-- PORTAL PÚBLICO -->
+<div id="publicView">
 <header>
-  <div class="marca">MUNDO EM PALAVRAS</div>
-  <div class="subtitulo">INFORMAÇÃO • CONHECIMENTO • IDEIAS</div>
+  <div class="header-row">
+    <div>
+      <div class="brand">MUNDO EM PALAVRAS</div>
+      <div class="tagline">INFORMAÇÃO • CONHECIMENTO • ANÁLISE</div>
+    </div>
+    <button class="admin-link" onclick="abrirLogin()">ÁREA ADMINISTRATIVA</button>
+  </div>
 </header>
 
-<nav id="menu">
-  <button onclick="filtrar('TODOS')">INÍCIO</button>
-  <button onclick="filtrar('AGRO')">AGRO</button>
-  <button onclick="filtrar('REDAÇÃO')">REDAÇÃO</button>
-  <button onclick="filtrar('LISTAS')">LISTAS</button>
-  <button onclick="filtrar('MONEY')">MONEY</button>
+<nav>
+  <button class="active" onclick="mostrarCategoria('TODAS',this)">INÍCIO</button>
+  <button onclick="mostrarCategoria('AGRO',this)">AGRO</button>
+  <button onclick="mostrarCategoria('REDAÇÃO',this)">REDAÇÃO</button>
+  <button onclick="mostrarCategoria('LISTAS',this)">LISTAS</button>
+  <button onclick="mostrarCategoria('MONEY',this)">MONEY</button>
 </nav>
 
-<main id="portal">
-  <section class="chamada">
-    <small>JORNALISMO E CONHECIMENTO</small>
-    <h1>Ideias, informação e conhecimento para compreender o mundo.</h1>
-    <p>
-      Um espaço dedicado à informação, à escrita, à análise
-      e aos assuntos que ajudam a compreender a sociedade.
-    </p>
-  </section>
-
-  <div id="statusPublico" class="mensagem">
-    Carregando publicações...
+<main id="homeView">
+  <div class="kicker">JORNALISMO E CONHECIMENTO</div>
+  <div id="portalContent">
+    <div class="empty">Carregando publicações...</div>
   </div>
-
-  <section id="listaMaterias" class="grade"></section>
 </main>
 
-<section id="leitura" class="escondido">
-  <button class="acao secundario" onclick="voltarPortal()">← VOLTAR</button>
-  <span id="leituraCategoria" class="categoria"></span>
-  <h1 id="leituraTitulo"></h1>
-  <p id="leituraResumo"></p>
-  <img id="leituraImagem" class="escondido"
-       style="width:100%;max-height:450px;object-fit:cover">
-  <div id="textoMateria"></div>
-</section>
+<main id="articleView" class="hidden">
+  <button class="back-button" onclick="voltarInicio()">← VOLTAR AO PORTAL</button>
+  <div id="articleCategory" class="kicker"></div>
+  <h1 id="articleTitle"></h1>
+  <p id="articleSummary"></p>
+  <div class="article-content" id="articleText"></div>
+</main>
 
-<section id="login" class="escondido">
-  <div class="caixa">
-    <h1>ACESSO ADMINISTRATIVO</h1>
-    <p>Entre com sua conta autorizada para administrar o portal.</p>
+<footer>MUNDO EM PALAVRAS — CONHECIMENTO QUE TRANSFORMA.</footer>
+</div>
 
-    <form id="formLogin">
-      <label>E-mail</label>
-      <input type="email" id="email" required
-             placeholder="Seu e-mail">
+<!-- PAINEL ADMINISTRATIVO -->
+<div id="adminView" class="hidden">
+<div class="admin-wrap">
 
-      <label>Senha</label>
-      <input type="password" id="senha" required
-             placeholder="Sua senha">
-
-      <button class="acao" type="submit">ENTRAR</button>
-    </form>
-
-    <div id="mensagemLogin" class="mensagem escondido"></div>
-
-    <button class="acao secundario" onclick="voltarPortal()">
-      VOLTAR AO SITE
-    </button>
-  </div>
-</section>
-
-<section id="painel" class="escondido">
-  <div class="caixa">
-    <h1>PAINEL ADMINISTRATIVO</h1>
-    <p>Gerencie os conteúdos do MUNDO EM PALAVRAS.</p>
-    <div class="linha">
-      <button class="acao" onclick="novoConteudo()">+ NOVA MATÉRIA</button>
-      <button class="acao secundario" onclick="sair()">SAIR</button>
+  <div id="loginPanel" class="login-box">
+    <div class="kicker">MUNDO EM PALAVRAS</div>
+    <h2>Acesso administrativo</h2>
+    <p>Entre com a conta autorizada para administrar os conteúdos.</p>
+    <div class="field">
+      <label>E-MAIL</label>
+      <input id="loginEmail" type="email" autocomplete="username">
     </div>
-    <div id="mensagemPainel" class="mensagem escondido"></div>
+    <div class="field">
+      <label>SENHA</label>
+      <input id="loginPassword" type="password" autocomplete="current-password">
+    </div>
+    <button class="btn primary" style="width:100%" onclick="entrar()">ENTRAR</button>
+    <div id="loginMessage"></div>
+    <button class="back-button" onclick="voltarPortal()">← VOLTAR AO PORTAL</button>
   </div>
 
-  <div id="editor" class="caixa escondido">
-    <h2 id="tituloEditor">NOVA MATÉRIA</h2>
+  <div id="dashboard" class="hidden">
+    <div class="admin-head">
+      <div>
+        <div class="kicker">CENTRAL EDITORIAL</div>
+        <h1>Painel administrativo</h1>
+      </div>
+      <div class="actions">
+        <button class="btn light" onclick="voltarPortal()">VER PORTAL</button>
+        <button class="btn danger" onclick="sair()">SAIR</button>
+      </div>
+    </div>
 
-    <label>Título</label>
-    <input id="campoTitulo" placeholder="Título da matéria">
+    <div class="panel">
+      <h2>Editor de conteúdo</h2>
+      <input type="hidden" id="docId">
+      <input type="hidden" id="publicId">
 
-    <label>Categoria</label>
-    <select id="campoCategoria">
-      <option value="AGRO">AGRO</option>
-      <option value="REDAÇÃO">REDAÇÃO</option>
-      <option value="LISTAS">LISTAS</option>
-      <option value="MONEY">MONEY</option>
-    </select>
+      <div class="form-grid">
+        <div class="field">
+          <label>TÍTULO</label>
+          <input id="title" placeholder="Título da matéria">
+        </div>
+        <div class="field">
+          <label>CATEGORIA</label>
+          <select id="category">
+            <option value="AGRO">AGRO</option>
+            <option value="REDAÇÃO">REDAÇÃO</option>
+            <option value="LISTAS">LISTAS</option>
+            <option value="MONEY">MONEY</option>
+          </select>
+        </div>
+      </div>
 
-    <label>Resumo</label>
-    <textarea id="campoResumo" style="min-height:90px"
-      placeholder="Breve apresentação da matéria"></textarea>
+      <div class="field">
+        <label>RESUMO / SUBTÍTULO</label>
+        <input id="summary" placeholder="Apresentação breve da matéria">
+      </div>
 
-    <label>Endereço da imagem (opcional)</label>
-    <input id="campoImagem" type="url"
-      placeholder="https://...">
+      <div class="field">
+        <label>ENDEREÇO DA IMAGEM (OPCIONAL)</label>
+        <input id="imageUrl" placeholder="https://...">
+      </div>
 
-    <label>Conteúdo da matéria</label>
-    <textarea id="campoConteudo"
-      placeholder="Escreva o conteúdo completo da matéria..."></textarea>
+      <div class="field">
+        <label>CONTEÚDO COMPLETO</label>
+        <textarea id="content" placeholder="Escreva ou cole o conteúdo completo aqui..."></textarea>
+      </div>
 
-    <div class="linha">
-      <button class="acao" onclick="salvarRascunho()">
-        SALVAR RASCUNHO
-      </button>
-      <button class="acao" onclick="publicar()">
-        PUBLICAR
-      </button>
-      <button class="acao secundario" onclick="cancelarEdicao()">
-        CANCELAR
-      </button>
+      <div class="actions">
+        <button class="btn light" onclick="novoDocumento()">NOVO</button>
+        <button class="btn primary" onclick="gravar('rascunho')">SALVAR RASCUNHO</button>
+        <button class="btn gold" onclick="gravar('publicado')">PUBLICAR</button>
+      </div>
+      <div id="message"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Conteúdos salvos no painel</h2>
+      <p>Os documentos originais ficam guardados na área privada do administrador.</p>
+      <button class="btn light" onclick="carregarAdmin()">ATUALIZAR LISTA</button>
+      <div id="adminDocuments">Carregando conteúdos...</div>
     </div>
   </div>
-
-  <div class="caixa">
-    <h2>GERENCIAR CONTEÚDOS</h2>
-    <p>Rascunhos e matérias publicadas.</p>
-    <div id="listaAdmin">Carregando conteúdos...</div>
-  </div>
-</section>
-
-<footer>
-  <strong>MUNDO EM PALAVRAS</strong>
-  <p>Informação, conhecimento e ideias.</p>
-  <button class="admin-link" onclick="abrirLogin()">
-    ACESSO ADMINISTRATIVO
-  </button>
-</footer>
+</div>
+</div>
 
 <script type="module">
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
+  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  getDoc,
-  doc,
-  updateDoc,
-  query,
-  where,
-  orderBy,
-  serverTimestamp
+  getFirestore, collection, addDoc, getDocs, doc, getDoc,
+  updateDoc, setDoc, query, where, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-
-/* CONFIGURAÇÃO FIREBASE */
 
 const firebaseConfig = {
   apiKey: "AIzaSyAhE9oHrvTtgwiqbyCb5PPB44Rdz1XAoHM",
@@ -428,406 +242,417 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let usuario = null;
-let idAtual = null;
 let documentosAdmin = [];
-let categoriaAtual = "TODOS";
+let publicacoes = [];
+let categoriaAtual = "TODAS";
 
-/* NAVEGAÇÃO */
+const $ = id => document.getElementById(id);
 
-function mostrar(id) {
-  ["portal","login","painel","leitura"].forEach(nome => {
-    document.getElementById(nome).classList.add("escondido");
-  });
-  document.getElementById(id).classList.remove("escondido");
-  document.getElementById("menu").classList.toggle("escondido",id !== "portal");
+function avisar(texto){
+  $("message").textContent = texto;
+}
+
+function caminhoPrivado(){
+  return collection(db,"usuarios",usuario.uid,"conteudos");
+}
+
+function caminhoDocumento(id){
+  return doc(db,"usuarios",usuario.uid,"conteudos",id);
+}
+
+function escapar(valor=""){
+  return String(valor).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function dataPublicacao(item){
+  const data = item.publishedAt || item.updatedAt || item.createdAt;
+  if(data?.toDate) return data.toDate().getTime();
+  if(data?.seconds) return data.seconds * 1000;
+  return 0;
 }
 
 window.abrirLogin = () => {
-  mostrar("login");
+  $("publicView").classList.add("hidden");
+  $("adminView").classList.remove("hidden");
+  $("loginPanel").classList.toggle("hidden",!!usuario);
+  $("dashboard").classList.toggle("hidden",!usuario);
 };
 
 window.voltarPortal = () => {
-  mostrar("portal");
-  carregarPublicacoes();
+  $("adminView").classList.add("hidden");
+  $("publicView").classList.remove("hidden");
 };
 
-window.filtrar = (categoria) => {
-  categoriaAtual = categoria;
-  carregarPublicacoes();
+window.entrar = async () => {
+  $("loginMessage").textContent = "";
+  try{
+    const email = $("loginEmail").value.trim();
+    const senha = $("loginPassword").value;
+    const credencial = await signInWithEmailAndPassword(auth,email,senha);
+
+    if(credencial.user.uid !== ADMIN_UID){
+      await signOut(auth);
+      $("loginMessage").textContent = "Esta conta não tem autorização administrativa.";
+      return;
+    }
+  }catch(erro){
+    $("loginMessage").textContent = "Não foi possível entrar. Confira o e-mail e a senha.";
+    console.error(erro);
+  }
 };
-
-function aviso(elemento,texto) {
-  elemento.textContent = texto;
-  elemento.classList.remove("escondido");
-}
-
-/* LOGIN */
-
-document.getElementById("formLogin").addEventListener("submit",async e => {
-  e.preventDefault();
-
-  const mensagem = document.getElementById("mensagemLogin");
-  aviso(mensagem,"Verificando acesso...");
-
-  try {
-    await signInWithEmailAndPassword(
-      auth,
-      document.getElementById("email").value.trim(),
-      document.getElementById("senha").value
-    );
-  } catch (erro) {
-    aviso(mensagem,"Não foi possível entrar. Confira e-mail e senha.");
-  }
-});
-
-onAuthStateChanged(auth,async user => {
-  usuario = user;
-
-  if (user && user.uid === ADMIN_UID) {
-    mostrar("painel");
-    await carregarAdmin();
-  } else if (user) {
-    await signOut(auth);
-    mostrar("login");
-    aviso(
-      document.getElementById("mensagemLogin"),
-      "Esta conta não tem autorização administrativa."
-    );
-  }
-});
 
 window.sair = async () => {
   await signOut(auth);
   usuario = null;
-  mostrar("portal");
-  carregarPublicacoes();
+  voltarPortal();
 };
 
-/* PUBLICAÇÕES DO PORTAL */
+onAuthStateChanged(auth, async user => {
+  usuario = user && user.uid === ADMIN_UID ? user : null;
 
-async function carregarPublicacoes() {
-  const lista = document.getElementById("listaMaterias");
-  const status = document.getElementById("statusPublico");
-
-  lista.innerHTML = "";
-  status.textContent = "Carregando publicações...";
-
-  try {
-    const q = query(
-      collection(db,"publicacoes"),
-      where("status","==","publicado"),
-      orderBy("publishedAt","desc")
-    );
-
-    const resultado = await getDocs(q);
-
-    let quantidade = 0;
-
-    resultado.forEach(d => {
-      const materia = d.data();
-
-      if (
-        categoriaAtual !== "TODOS" &&
-        materia.category !== categoriaAtual
-      ) return;
-
-      quantidade++;
-
-      const artigo = document.createElement("article");
-      artigo.className = "materia";
-
-      if (materia.imageUrl) {
-        const imagem = document.createElement("img");
-        imagem.src = materia.imageUrl;
-        imagem.alt = materia.title || "Imagem da matéria";
-        artigo.appendChild(imagem);
-      }
-
-      const categoria = document.createElement("span");
-      categoria.className = "categoria";
-      categoria.textContent = materia.category || "";
-
-      const titulo = document.createElement("h2");
-      titulo.textContent = materia.title || "Sem título";
-
-      const resumo = document.createElement("p");
-      resumo.textContent = materia.summary || "";
-
-      artigo.append(categoria,titulo,resumo);
-      artigo.addEventListener("click",() => abrirMateria(materia));
-
-      lista.appendChild(artigo);
-    });
-
-    status.textContent = quantidade
-      ? quantidade + " publicação(ões) encontrada(s)."
-      : "Ainda não há matérias publicadas nesta seção.";
-
-  } catch (erro) {
-    console.error(erro);
-    status.textContent =
-      "Não foi possível carregar as matérias. Verifique as regras do Firestore e o índice solicitado.";
-  }
-}
-
-function abrirMateria(materia) {
-  document.getElementById("leituraCategoria").textContent =
-    materia.category || "";
-
-  document.getElementById("leituraTitulo").textContent =
-    materia.title || "";
-
-  document.getElementById("leituraResumo").textContent =
-    materia.summary || "";
-
-  document.getElementById("textoMateria").textContent =
-    materia.content || "";
-
-  const imagem = document.getElementById("leituraImagem");
-
-  if (materia.imageUrl) {
-    imagem.src = materia.imageUrl;
-    imagem.classList.remove("escondido");
-  } else {
-    imagem.classList.add("escondido");
-  }
-
-  mostrar("leitura");
-}
-
-/* PAINEL ADMINISTRATIVO */
-
-function verificarAdmin() {
-  if (!usuario || usuario.uid !== ADMIN_UID) {
-    throw new Error("Acesso administrativo não autorizado.");
-  }
-}
-
-window.novoConteudo = () => {
-  idAtual = null;
-  limparEditor();
-  document.getElementById("tituloEditor").textContent = "NOVA MATÉRIA";
-  document.getElementById("editor").classList.remove("escondido");
-};
-
-function limparEditor() {
-  document.getElementById("campoTitulo").value = "";
-  document.getElementById("campoCategoria").value = "AGRO";
-  document.getElementById("campoResumo").value = "";
-  document.getElementById("campoImagem").value = "";
-  document.getElementById("campoConteudo").value = "";
-}
-
-window.cancelarEdicao = () => {
-  document.getElementById("editor").classList.add("escondido");
-  idAtual = null;
-};
-
-function dadosEditor() {
-  return {
-    title: document.getElementById("campoTitulo").value.trim(),
-    category: document.getElementById("campoCategoria").value,
-    summary: document.getElementById("campoResumo").value.trim(),
-    imageUrl: document.getElementById("campoImagem").value.trim(),
-    content: document.getElementById("campoConteudo").value.trim()
-  };
-}
-
-async function gravar(status) {
-  verificarAdmin();
-
-  const dados = dadosEditor();
-
-  if (!dados.title || !dados.content) {
-    alert("Preencha pelo menos o título e o conteúdo.");
+  if(user && !usuario){
+    await signOut(auth);
     return;
   }
 
-  const mensagem = document.getElementById("mensagemPainel");
-  aviso(mensagem,"Salvando...");
-
-  try {
-    const referencia = collection(db,"publicacoes");
-
-    if (idAtual) {
-      const atual = documentosAdmin.find(d => d.id === idAtual);
-
-      const atualizacao = {
-        ...dados,
-        status,
-        updatedAt: serverTimestamp()
-      };
-
-      if (status === "publicado" && atual?.status !== "publicado") {
-        atualizacao.publishedAt = serverTimestamp();
-      }
-
-      await updateDoc(doc(db,"publicacoes",idAtual),atualizacao);
-
-    } else {
-      await addDoc(referencia,{
-        ...dados,
-        status,
-        ownerUid: usuario.uid,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
-        ...(status === "publicado"
-          ? {publishedAt:serverTimestamp()}
-          : {})
-      });
-    }
-
-    aviso(mensagem,
-      status === "publicado"
-        ? "Matéria publicada com sucesso."
-        : "Rascunho salvo com sucesso."
-    );
-
-    cancelarEdicao();
+  if(usuario){
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("adminView").classList.remove("hidden");
+    $("publicView").classList.add("hidden");
     await carregarAdmin();
-    await carregarPublicacoes();
+  }else{
+    $("loginPanel").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+});
 
-  } catch (erro) {
-    console.error(erro);
-    aviso(mensagem,
-      "Erro ao salvar. Confira as regras do Firestore."
+/* PORTAL PÚBLICO: SÓ LÊ CÓPIAS PUBLICADAS */
+async function carregarPublicacoes(){
+  $("portalContent").innerHTML = '<div class="empty">Carregando publicações...</div>';
+
+  try{
+    const consulta = query(
+      collection(db,"publicacoes"),
+      where("status","==","publicado")
     );
+
+    const resultado = await getDocs(consulta);
+    publicacoes = resultado.docs.map(d => ({id:d.id,...d.data()}));
+    publicacoes.sort((a,b) => dataPublicacao(b)-dataPublicacao(a));
+
+    renderPortal();
+  }catch(erro){
+    console.error(erro);
+    $("portalContent").innerHTML =
+      '<div class="empty">Não foi possível carregar as matérias. Verifique as regras do Firestore.</div>';
   }
 }
 
-window.salvarRascunho = () => gravar("rascunho");
-window.publicar = () => gravar("publicado");
+function cardMateria(item,classe="story"){
+  const resumo = item.summary || "";
+  return `
+    <article class="${classe}" onclick="abrirMateria('${item.id}')">
+      <div class="story-meta">${escapar(item.category || "MATÉRIA")}</div>
+      <h3>${escapar(item.title || "Sem título")}</h3>
+      <p>${escapar(resumo)}</p>
+    </article>`;
+}
 
-window.editarMateria = async id => {
-  verificarAdmin();
+function renderPortal(){
+  let lista = categoriaAtual === "TODAS"
+    ? publicacoes
+    : publicacoes.filter(p => p.category === categoriaAtual);
 
-  const materia = documentosAdmin.find(d => d.id === id);
-  if (!materia) return;
+  if(!lista.length){
+    $("portalContent").innerHTML =
+      '<div class="empty">Ainda não há matérias publicadas nesta área.</div>';
+    return;
+  }
 
-  idAtual = id;
+  const principal = lista[0];
+  const laterais = lista.slice(1,3);
+  const demais = lista.slice(3);
 
-  document.getElementById("campoTitulo").value = materia.title || "";
-  document.getElementById("campoCategoria").value = materia.category || "AGRO";
-  document.getElementById("campoResumo").value = materia.summary || "";
-  document.getElementById("campoImagem").value = materia.imageUrl || "";
-  document.getElementById("campoConteudo").value = materia.content || "";
+  $("portalContent").innerHTML = `
+    <section class="lead-grid">
+      <article class="lead-main" onclick="abrirMateria('${principal.id}')">
+        <div class="kicker">${escapar(principal.category || "")}</div>
+        <h1>${escapar(principal.title || "Sem título")}</h1>
+        <p>${escapar(principal.summary || "")}</p>
+      </article>
+      <div>
+        ${laterais.length ? laterais.map(item => `
+          <article class="side-story" onclick="abrirMateria('${item.id}')">
+            <div class="story-meta">${escapar(item.category || "")}</div>
+            <h2>${escapar(item.title || "Sem título")}</h2>
+            <p>${escapar(item.summary || "")}</p>
+          </article>`).join("") : ""}
+      </div>
+    </section>
 
-  document.getElementById("tituloEditor").textContent = "ALTERAR MATÉRIA";
-  document.getElementById("editor").classList.remove("escondido");
+    <div class="section-heading">
+      <h2>${categoriaAtual === "TODAS" ? "Últimas publicações" : categoriaAtual}</h2>
+      <span class="story-meta">${lista.length} MATÉRIA(S)</span>
+    </div>
+    <section class="story-grid">
+      ${demais.map(item => cardMateria(item)).join("")}
+      ${lista.length === 1 ? '<div class="empty">Novas matérias serão publicadas em breve.</div>' : ""}
+    </section>
+  `;
+}
 
-  window.scrollTo({top:0,behavior:"smooth"});
+window.mostrarCategoria = (categoria,botao) => {
+  categoriaAtual = categoria;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(botao) botao.classList.add("active");
+  $("homeView").classList.remove("hidden");
+  $("articleView").classList.add("hidden");
+  renderPortal();
 };
 
+window.abrirMateria = id => {
+  const item = publicacoes.find(p=>p.id===id);
+  if(!item) return;
+
+  $("homeView").classList.add("hidden");
+  $("articleView").classList.remove("hidden");
+  $("articleCategory").textContent = item.category || "";
+  $("articleTitle").textContent = item.title || "";
+  $("articleSummary").textContent = item.summary || "";
+  $("articleText").textContent = item.content || "";
+  window.scrollTo(0,0);
+};
+
+window.voltarInicio = () => {
+  $("articleView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  window.scrollTo(0,0);
+};
+
+/* PAINEL: LÊ OS ORIGINAIS PRIVADOS */
+window.carregarAdmin = async () => {
+  if(!usuario) return;
+
+  $("adminDocuments").textContent = "Carregando conteúdos...";
+
+  try{
+    const resultado = await getDocs(caminhoPrivado());
+    documentosAdmin = resultado.docs.map(d=>({id:d.id,...d.data()}));
+
+    documentosAdmin.sort((a,b)=>{
+      const ta = a.updatedAt?.seconds || a.createdAt?.seconds || 0;
+      const tb = b.updatedAt?.seconds || b.createdAt?.seconds || 0;
+      return tb-ta;
+    });
+
+    renderAdmin();
+  }catch(erro){
+    console.error(erro);
+    $("adminDocuments").textContent =
+      "Não foi possível carregar os conteúdos. Verifique as regras do Firestore.";
+  }
+};
+
+function renderAdmin(){
+  if(!documentosAdmin.length){
+    $("adminDocuments").innerHTML =
+      '<div class="empty">Nenhum conteúdo encontrado na pasta privada.</div>';
+    return;
+  }
+
+  $("adminDocuments").innerHTML = documentosAdmin.map(item=>`
+    <div class="doc-row">
+      <div>
+        <strong>${escapar(item.title || "Sem título")}</strong>
+        <small>${escapar(item.category || "")} • ${escapar(item.status || "SALVO NO PAINEL")}</small>
+      </div>
+      <div class="doc-actions">
+        <button onclick="editarMateria('${item.id}')">EDITAR</button>
+        <button onclick="publicarMateria('${item.id}')">PUBLICAR</button>
+        <button onclick="retirarMateria('${item.id}')">RETIRAR</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.novoDocumento = () => {
+  $("docId").value = "";
+  $("publicId").value = "";
+  $("title").value = "";
+  $("category").value = "AGRO";
+  $("summary").value = "";
+  $("imageUrl").value = "";
+  $("content").value = "";
+  avisar("Novo conteúdo.");
+};
+
+window.editarMateria = id => {
+  const item = documentosAdmin.find(d=>d.id===id);
+  if(!item) return;
+
+  $("docId").value = item.id;
+  $("publicId").value = item.publicId || "";
+  $("title").value = item.title || "";
+  $("category").value = item.category || "AGRO";
+  $("summary").value = item.summary || "";
+  $("imageUrl").value = item.imageUrl || "";
+  $("content").value = item.content || "";
+  avisar("Conteúdo original carregado para edição.");
+  window.scrollTo(0,0);
+};
+
+/* GRAVA O ORIGINAL PRIVADO */
+async function salvarOriginal(status){
+  const titulo = $("title").value.trim();
+  const texto = $("content").value.trim();
+
+  if(!titulo || !texto){
+    throw new Error("Informe o título e o conteúdo completo.");
+  }
+
+  const idAtual = $("docId").value;
+  const dados = {
+    title: titulo,
+    category: $("category").value,
+    summary: $("summary").value.trim(),
+    imageUrl: $("imageUrl").value.trim(),
+    content: texto,
+    status,
+    ownerUid: usuario.uid,
+    updatedAt: serverTimestamp()
+  };
+
+  if(idAtual){
+    await updateDoc(caminhoDocumento(idAtual),dados);
+    return idAtual;
+  }else{
+    dados.createdAt = serverTimestamp();
+    const novo = await addDoc(caminhoPrivado(),dados);
+    $("docId").value = novo.id;
+    return novo.id;
+  }
+}
+
+/* PUBLICA UMA CÓPIA SEM MOVER O ORIGINAL */
+async function publicarOriginal(idPrivado){
+  const referenciaPrivada = caminhoDocumento(idPrivado);
+  const snapshot = await getDoc(referenciaPrivada);
+
+  if(!snapshot.exists()) throw new Error("Documento original não encontrado.");
+
+  const original = snapshot.data();
+
+  const copiaPublica = {
+    title: original.title || "",
+    category: original.category || "",
+    summary: original.summary || "",
+    imageUrl: original.imageUrl || "",
+    content: original.content || "",
+    status: "publicado",
+    ownerUid: usuario.uid,
+    publishedAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  let idPublico = original.publicId || "";
+
+  if(idPublico){
+    await setDoc(doc(db,"publicacoes",idPublico),copiaPublica,{merge:true});
+  }else{
+    const novaPublicacao = await addDoc(collection(db,"publicacoes"),copiaPublica);
+    idPublico = novaPublicacao.id;
+  }
+
+  await updateDoc(referenciaPrivada,{
+    publicId:idPublico,
+    status:"publicado",
+    updatedAt:serverTimestamp()
+  });
+
+  return idPublico;
+}
+
+window.gravar = async status => {
+  if(!usuario) return;
+
+  try{
+    avisar("Salvando conteúdo...");
+    const id = await salvarOriginal(status);
+
+    if(status==="publicado"){
+      await publicarOriginal(id);
+      avisar("Conteúdo salvo e publicado no portal.");
+    }else{
+      avisar("Rascunho salvo no painel. A publicação pública anterior não foi alterada.");
+    }
+
+    await carregarAdmin();
+    if(status==="publicado") await carregarPublicacoes();
+
+  }catch(erro){
+    console.error(erro);
+    avisar("Erro: " + (erro.message || "não foi possível salvar."));
+  }
+};
+
+window.publicarMateria = async id => {
+  try{
+    const item = documentosAdmin.find(d=>d.id===id);
+    if(!item) return;
+
+    $("docId").value = id;
+    $("publicId").value = item.publicId || "";
+
+    // Carrega o documento no editor para evitar publicar dados incompletos.
+    window.editarMateria(id);
+    avisar("Confira o conteúdo no editor e clique em PUBLICAR para confirmar.");
+    window.scrollTo(0,0);
+  }catch(erro){
+    console.error(erro);
+    avisar("Não foi possível preparar a publicação.");
+  }
+};
+
+/* RETIRA A CÓPIA PÚBLICA, PRESERVANDO O ORIGINAL */
 window.retirarMateria = async id => {
-  verificarAdmin();
+  if(!confirm("Retirar esta matéria do portal público? O conteúdo original continuará salvo no painel.")){
+    return;
+  }
 
-  if (!confirm("Retirar esta matéria do portal público? O conteúdo será preservado.")) return;
+  try{
+    const referenciaPrivada = caminhoDocumento(id);
+    const snapshot = await getDoc(referenciaPrivada);
 
-  try {
-    await updateDoc(doc(db,"publicacoes",id),{
+    if(!snapshot.exists()) throw new Error("Original não encontrado.");
+
+    const original = snapshot.data();
+
+    if(original.publicId){
+      await updateDoc(doc(db,"publicacoes",original.publicId),{
+        status:"retirado",
+        updatedAt:serverTimestamp()
+      });
+    }
+
+    await updateDoc(referenciaPrivada,{
       status:"retirado",
       updatedAt:serverTimestamp()
     });
 
+    avisar("Matéria retirada do portal. O original continua salvo.");
     await carregarAdmin();
     await carregarPublicacoes();
 
-    aviso(document.getElementById("mensagemPainel"),
-      "Matéria retirada do portal. O conteúdo foi preservado.");
-
-  } catch (erro) {
+  }catch(erro){
     console.error(erro);
-    alert("Não foi possível retirar a matéria. Verifique as regras.");
+    avisar("Não foi possível retirar a matéria: " + erro.message);
   }
 };
-
-window.excluirNaoPublicar = async id => {
-  alert("A exclusão definitiva não está habilitada. Use RETIRAR para preservar o conteúdo.");
-};
-
-async function carregarAdmin() {
-  verificarAdmin();
-
-  const lista = document.getElementById("listaAdmin");
-  lista.textContent = "Carregando...";
-
-  try {
-    const resultado = await getDocs(
-      collection(db,"publicacoes")
-    );
-
-    documentosAdmin = resultado.docs.map(d => ({
-      id:d.id,
-      ...d.data()
-    }));
-
-    documentosAdmin.sort((a,b) => {
-      const dataA = a.updatedAt?.seconds || 0;
-      const dataB = b.updatedAt?.seconds || 0;
-      return dataB - dataA;
-    });
-
-    lista.innerHTML = "";
-
-    if (!documentosAdmin.length) {
-      lista.textContent = "Nenhum conteúdo cadastrado.";
-      return;
-    }
-
-    documentosAdmin.forEach(materia => {
-      const item = document.createElement("div");
-      item.className = "item-admin";
-
-      const titulo = document.createElement("h3");
-      titulo.textContent = materia.title || "Sem título";
-
-      const estado = document.createElement("div");
-      estado.className = "estado";
-      estado.textContent =
-        (materia.category || "") + " • " +
-        (materia.status || "sem status");
-
-      const editar = document.createElement("button");
-      editar.className = "acao";
-      editar.textContent = "ALTERAR";
-      editar.onclick = () => editarMateria(materia.id);
-
-      const publicarBotao = document.createElement("button");
-      publicarBotao.className = "acao";
-      publicarBotao.textContent =
-        materia.status === "publicado" ? "PUBLICADO" : "ENVIAR / PUBLICAR";
-      publicarBotao.disabled = materia.status === "publicado";
-      publicarBotao.onclick = async () => {
-        idAtual = materia.id;
-        await editarMateria(materia.id);
-        await publicar();
-      };
-
-      const retirar = document.createElement("button");
-      retirar.className = "acao secundario";
-      retirar.textContent = "RETIRAR";
-      retirar.disabled = materia.status !== "publicado";
-      retirar.onclick = () => retirarMateria(materia.id);
-
-      const botoes = document.createElement("div");
-      botoes.className = "linha";
-      botoes.append(editar,publicarBotao,retirar);
-
-      item.append(titulo,estado,botoes);
-      lista.appendChild(item);
-    });
-
-  } catch (erro) {
-    console.error(erro);
-    lista.textContent =
-      "Não foi possível carregar os conteúdos. Verifique as regras do Firestore.";
-  }
-}
-
-/* INÍCIO */
 
 carregarPublicacoes();
 </script>
-
 </body>
 </html>
