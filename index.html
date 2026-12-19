@@ -391,6 +391,12 @@ footer{
   background:#eee
 }
 
+.doc-actions .delete-btn{
+  background:#8e3434;
+  color:white;
+  font-weight:bold
+}
+
 #message{
   padding:10px 0;
   font-size:13px;
@@ -617,7 +623,8 @@ import {
   setDoc,
   query,
   where,
-  serverTimestamp
+  serverTimestamp,
+  writeBatch
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -631,6 +638,7 @@ const firebaseConfig = {
 };
 
 const ADMIN_UID = "fsFHBd8U3bRCNBzUl4uw4LAXN1j2";
+const SENHA_EXCLUSAO = "100";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -988,7 +996,6 @@ window.abrirMateria = id => {
     imagem.classList.add("hidden");
   }
 
-  /* CARREGA GALERIA DE FOTOS */
   $("articleGallery").innerHTML = galeriaMateria(item);
 
   window.scrollTo(0,0);
@@ -1087,6 +1094,7 @@ function renderAdmin(){
         <button onclick="editarMateria('${item.id}')">EDITAR</button>
         <button onclick="publicarMateria('${item.id}')">PUBLICAR</button>
         <button onclick="retirarMateria('${item.id}')">RETIRAR</button>
+        <button class="delete-btn" onclick="excluirMateria('${item.id}')">EXCLUIR</button>
       </div>
 
     </div>
@@ -1354,6 +1362,79 @@ window.retirarMateria = async id => {
     console.error(erro);
 
     avisar("Não foi possível retirar a matéria: " + erro.message);
+  }
+};
+
+/* EXCLUIR ORIGINAL E PUBLICAÇÃO PÚBLICA */
+
+window.excluirMateria = async id => {
+
+  if(!usuario || usuario.uid !== ADMIN_UID){
+    alert("Acesso não autorizado.");
+    return;
+  }
+
+  const senha = prompt("Digite a senha para excluir:");
+
+  if(senha === null) return;
+
+  if(senha !== SENHA_EXCLUSAO){
+    alert("Senha incorreta. Exclusão cancelada.");
+    return;
+  }
+
+  const confirmar = confirm(
+    "ATENÇÃO!\n\nDeseja excluir definitivamente esta matéria do painel e do portal público?\n\nEsta ação não poderá ser desfeita."
+  );
+
+  if(!confirmar) return;
+
+  try{
+    avisar("Verificando conteúdo...");
+
+    const referenciaPrivada = caminhoDocumento(id);
+    const snapshot = await getDoc(referenciaPrivada);
+
+    if(!snapshot.exists()){
+      throw new Error("O conteúdo original não foi encontrado.");
+    }
+
+    const original = snapshot.data();
+
+    avisar("Excluindo conteúdo...");
+
+    const lote = writeBatch(db);
+
+    lote.delete(referenciaPrivada);
+
+    if(original.publicId){
+      lote.delete(doc(db,"publicacoes",original.publicId));
+    }
+
+    await lote.commit();
+
+    if($("docId").value === id){
+      window.novoDocumento();
+    }
+
+    avisar("Conteúdo excluído com sucesso.");
+
+    await carregarAdmin();
+    await carregarPublicacoes();
+
+    alert("Matéria excluída com sucesso.");
+
+  }catch(erro){
+
+    console.error("Erro ao excluir:",erro);
+
+    const mensagem =
+      "Código: " + (erro.code || "não informado") +
+      "\nDetalhe: " + (erro.message || "erro desconhecido");
+
+    avisar("ERRO AO EXCLUIR: " + mensagem);
+
+    alert("Não foi possível excluir.\n\n" + mensagem);
   }
 };
 
